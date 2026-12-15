@@ -189,7 +189,7 @@ When upgrading a module to v9, apply the following changes in addition to the gu
     required_version = ">= 1.12"
   }
   ```
-- Update the `opentofu` entry to `1.12.5` (or the latest patch satisfying `>= 1.12`) in the mise tool pins, [`.tool-versions`](.tool-versions), then regenerate `mise.lock` (if present in the module) with `mise lock` so both files agree. `mise.lock` is generated, do not hand-edit it.
+- Keep the `opentofu` entry at or above `1.12` (currently `1.13.11`) in the mise tool pins, the `[tools]` table of [`mise.toml`](mise.toml), then regenerate `mise.lock` with `mise lock` so both files agree. `mise.lock` is generated, do not hand-edit it.
 
 ### 2. Provider Versions
 
@@ -336,11 +336,11 @@ All AI agents must follow these git contribution standards when working on OpenT
 ### Development Environment
 - **Install and update tools** using mise-en-place: `mise install`
 - **Keep tools up-to-date** before starting work
-- **Verify tool versions** match project requirements in [`.tool-versions`](.tool-versions)
+- **Verify tool versions** match project requirements in the `[tools]` table of [`mise.toml`](mise.toml), locked in [`mise.lock`](mise.lock)
 
 ### Code Quality Assurance
 - **Install the git hooks**: `prek install` (or `pre-commit install`). `prek` is the runner pinned in
-  [`.tool-versions`](.tool-versions), and [`.pre-commit-config.yaml`](.pre-commit-config.yaml) declares
+  [`mise.toml`](mise.toml), and [`.pre-commit-config.yaml`](.pre-commit-config.yaml) declares
   `default_install_hook_types: [commit-msg, pre-commit]`, so both hook types are installed in one command.
 - **The hooks must trigger** on each commit to ensure validity of changes
 - **All pre-commit checks must pass** before pushing changes
