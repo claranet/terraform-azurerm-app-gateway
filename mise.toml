@@ -4,7 +4,7 @@ status.show_env = true
 status.show_tools = true
 
 [tools]
-prek = "0.4.14"
+prek = "0.6.1"
 opentofu = "1.13.11"
 terraform-docs = "0.25.1"
 tflint = "0.66.0"
